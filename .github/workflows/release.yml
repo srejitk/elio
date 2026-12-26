@@ -101,7 +101,6 @@ jobs:
             elio-*.apk.sha256
           fail_on_unmatched_files: true
           body_path: ${{ runner.temp }}/notes.md
-          generate_release_notes: true
 
       - name: Upload APK artifact (manual runs)
         if: github.ref_type != 'tag'

@@ -35,7 +35,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
 
       # Robolectric keeps its Android images outside Gradle's cache, and Maven Central limits repeated downloads
-      - uses: actions/cache@v5
+      - uses: actions/cache@v6
         with:
           path: ~/.m2/repository/org/robolectric
           key: robolectric-${{ hashFiles('gradle/libs.versions.toml') }}

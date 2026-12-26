@@ -1,0 +1,29 @@
+Elio reads sleep, heart rate and activity from Health Connect and makes a plan for the day: how much activity to do, when to have your last coffee and when to go to bed.
+
+<b>Features</b>
+<ul>
+<li>One suggestion at a time, with the reasons for it</li>
+<li>A daily activity target in points, and how much is left</li>
+<li>A bedtime based on your sleep need and wake time</li>
+<li>An energy forecast that includes the caffeine you log</li>
+<li>Optional reminders for winding down, last coffee, water and daylight</li>
+<li>Session recording, with live heart rate from a Bluetooth strap</li>
+<li>Home-screen widgets for today, tonight and coffee</li>
+</ul>
+
+<b>Privacy</b>
+<ul>
+<li>No internet permission, so the app cannot upload your data</li>
+<li>No account, ads, analytics or crash reporting</li>
+<li>If you allow it, saves your sessions, strap heart rate, caffeine and water to Health Connect, where other apps you allow can read them</li>
+<li>Backup to a file, which is not encrypted</li>
+</ul>
+
+<b>Requirements</b>
+Android 9 or later, Health Connect, and a wearable whose app writes to Health Connect. Health Connect is part of Android 14 and later; on older versions it is a separate app from Google. The app was developed with an Amazfit Helio Strap and the Zepp app. Other wearables should work, but some do not share every signal, and the app tells you what is missing.
+
+The app needs about two weeks of data to learn what is usual for you.
+
+Elio is not a medical device. Its plans are general wellness guidance from your own data, not medical advice. For anything about your health, talk to a doctor.
+
+This is an independent project, not affiliated with or endorsed by Amazfit, Zepp Health or Google.

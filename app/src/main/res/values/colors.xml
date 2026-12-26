@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- EbColors.Light.base: the window paints this before Compose draws, so a cold start shows no other colour. -->
+    <color name="window_bg">#FFF6F4EE</color>
+</resources>

@@ -1,0 +1,73 @@
+name: Preview APK
+
+# Builds "Elio cloud", the side-by-side build, signed with the release key, and puts it on the "preview" pre-release.
+# It installs next to the everyday Elio app and never replaces it. Runs only when a
+# maintainer asks with "Run workflow", because what it builds is public. It needs the ELIO_ signing secrets.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: "platform-tools platforms;android-37.1 build-tools;37.0.0"
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Decode keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.ELIO_KEYSTORE_B64 }}
+        run: |
+          [ -n "$KEYSTORE_B64" ] || { echo "::error::Add the signing secrets first: ELIO_KEYSTORE_B64 and ELIO_KEYSTORE_PASSWORD"; exit 1; }
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/elio-release.jks"
+
+      # No versionCode: every preview keeps the default, so Android lets any preview install over any other
+      - name: Build signed preview APK
+        env:
+          ELIO_KEYSTORE: ${{ runner.temp }}/elio-release.jks
+          ELIO_KEYSTORE_PASSWORD: ${{ secrets.ELIO_KEYSTORE_PASSWORD }}
+          ELIO_KEY_ALIAS: ${{ secrets.ELIO_KEY_ALIAS || 'elio' }}
+          ELIO_KEY_PASSWORD: ${{ secrets.ELIO_KEY_PASSWORD || secrets.ELIO_KEYSTORE_PASSWORD }}
+        run: |
+          SLUG="$(printf '%s' "$GITHUB_REF_NAME" | tr -c 'A-Za-z0-9' '-')"
+          APK="elio-preview-${SLUG}-${GITHUB_SHA::7}.apk"
+          ./gradlew assembleRelease -Pelio.cloud -Pelio.versionName="${GITHUB_SHA::7}"
+          cp app/build/outputs/apk/release/app-release.apk "$APK"
+          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --print-certs "$APK"
+          sha256sum "$APK" > "$APK.sha256"
+          echo "APK=$APK" >> "$GITHUB_ENV"
+
+      - name: Publish to the preview pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view preview > /dev/null 2>&1 || gh release create preview --prerelease --target main \
+            --title "Preview builds" \
+            --notes "The newest test builds of Elio. Each installs as \"Elio cloud\", next to the everyday app."
+          gh release upload preview "$APK" "$APK.sha256" --clobber
+          # keep the five newest builds
+          gh release view preview --json assets \
+            --jq '[.assets[] | select(.name | test("^elio-preview-.*\\.apk$"))] | sort_by(.createdAt) | reverse | .[5:][].name' |
+            while read -r old; do
+              gh release delete-asset preview "$old" --yes
+              gh release delete-asset preview "$old.sha256" --yes || true
+            done
+          echo "Install: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/preview" >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,41 @@
+name: Security scan
+
+# Looks up every library in the release APK in the OSV database of known security holes. A finding fails the run,
+# and GitHub then emails whoever last changed the schedule below.
+on:
+  schedule:
+    - cron: "23 5 * * 1" # Mondays, 05:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: "platform-tools platforms;android-37.1 build-tools;37.0.0"
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: List the libraries in the release APK
+        run: |
+          ./gradlew --init-script .github/scripts/lock-shipped.init.gradle.kts \
+            :app:dependencies --configuration releaseRuntimeClasspath --write-locks > /dev/null
+          grep -c '=releaseRuntimeClasspath' app/gradle.lockfile
+
+      - name: Look them up
+        uses: google/osv-scanner-action/osv-scanner-action@v2.8.1
+        with:
+          scan-args: |-
+            --lockfile=./app/gradle.lockfile

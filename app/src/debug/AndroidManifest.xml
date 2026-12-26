@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_HEALTH" />
+    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+
+    <application>
+        <receiver android:name="io.github.srejitk.elio.debug.DebugDumpReceiver" android:exported="true" android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="io.github.srejitk.elio.DEBUG_DUMP" />
+                <action android:name="io.github.srejitk.elio.DEBUG_SYNC" />
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name="io.github.srejitk.elio.debug.HrLogService"
+            android:exported="false"
+            android:foregroundServiceType="health|connectedDevice" />
+
+        <receiver
+            android:name="io.github.srejitk.elio.debug.HrLogReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="io.github.srejitk.elio.DEBUG_HRLOG_START" />
+                <action android:name="io.github.srejitk.elio.DEBUG_HRLOG_STOP" />
+                <action android:name="io.github.srejitk.elio.DEBUG_HRLOG" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

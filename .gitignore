@@ -1,0 +1,31 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+/app/build/
+/app/gradle.lockfile
+/settings-gradle.lockfile
+/captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+.kotlin/
+probe-data/
+
+# dependency, build and cache folders
+.superlite/
+Thumbs.db
+*.swp
+target/
+out/
+*.class
+engine/build/
+research/
+proto/
+
+# app/schemas/ is committed: Room's exported schemas back the migration tests
+
+design/compose-shots/

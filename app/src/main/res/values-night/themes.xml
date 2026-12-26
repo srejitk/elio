@@ -1,0 +1,6 @@
+<resources>
+    <!-- Dark mode starts on the dark base, so a cold start does not flash white before Compose paints. -->
+    <style name="Theme.Elio" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/window_bg</item>
+    </style>
+</resources>

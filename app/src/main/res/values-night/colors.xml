@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- EbColors.Dark.base -->
+    <color name="window_bg">#FF17140F</color>
+</resources>

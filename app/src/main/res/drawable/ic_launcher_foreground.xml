@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Solstice: the two standing stones that frame the sun. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:pathData="M31.5,108 L32.2,39 Q32.3,35 36,34.8 L41.2,34.6 Q44.4,34.6 44.5,38.4 L45.1,108 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="31.5" android:startY="0" android:endX="44.5" android:endY="0">
+                <item android:offset="0" android:color="#FF0F0F24" />
+                <item android:offset="0.7" android:color="#FF191832" />
+                <item android:offset="1" android:color="#FF86595A" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M76.5,108 L75.8,39 Q75.7,35 72,34.8 L66.8,34.6 Q63.6,34.6 63.5,38.4 L62.9,108 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="76.5" android:startY="0" android:endX="63.5" android:endY="0">
+                <item android:offset="0" android:color="#FF0F0F24" />
+                <item android:offset="0.7" android:color="#FF191832" />
+                <item android:offset="1" android:color="#FF86595A" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>
